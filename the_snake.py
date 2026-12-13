@@ -111,7 +111,6 @@ class Snake(GameObject):
             y = SCREEN_HEIGHT
         a = [x, y]
         list.insert(self.positions, 0, a)
-        # print(self.positions)
         if len(self.positions) > self.length:
             self.last = res[-1]
             list.pop(res, -1)
