@@ -134,7 +134,9 @@ class Snake(GameObject):
             pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
         # Отрисовка головы змейки
-        head_rect = pygame.Rect(self.get_head_position(), (GRID_SIZE, GRID_SIZE))
+        head_rect = pygame.Rect(
+            self.get_head_position(),
+            (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, head_rect)
         pygame.draw.rect(screen, BORDER_COLOR, head_rect, 1)
 
@@ -182,8 +184,6 @@ def main():
         handle_keys(snake)
         snake.update_direction()
         snake.move()
-        print("SNAKE", snake.get_head_position())
-        print("POS", pos)
         if snake.get_head_position() == pos:
             snake.length += 1
             pos = apple.randomize_position(snake.positions)
